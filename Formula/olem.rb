@@ -5,26 +5,26 @@
 class Olem < Formula
   desc "Cross-host AI coding acceleration & deterministic verification engine"
   homepage "https://github.com/SuperGness/olem"
-  version "0.1.7"
+  version "0.1.8"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/SuperGness/olem/releases/download/v0.1.7/olem-v0.1.7-aarch64-apple-darwin.tar.gz"
-      sha256 "b51c28d8ba96599956416d29734096c17908c8dbdf6673135f66719e6c046367"
+      url "https://github.com/SuperGness/olem/releases/download/v0.1.8/olem-v0.1.8-aarch64-apple-darwin.tar.gz"
+      sha256 "502a3b525062fecf8ea582af6694d5dd2583dc56dba6a290b067736075bd3507"
     else
-      url "https://github.com/SuperGness/olem/releases/download/v0.1.7/olem-v0.1.7-x86_64-apple-darwin.tar.gz"
-      sha256 "a3dd180735c4e4dec96c514f42ce634c5fa641cc4523d89265df9d321b4aef1b"
+      url "https://github.com/SuperGness/olem/releases/download/v0.1.8/olem-v0.1.8-x86_64-apple-darwin.tar.gz"
+      sha256 "4cd4ca8165ea1528413f1dd89bf0991afb2a07f62e6c916b9382e4158dae1189"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/SuperGness/olem/releases/download/v0.1.7/olem-v0.1.7-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "bb0475d19ef9534d468dbe9c9289f433e4b7ef380dab0b340c3ebf06b1465b14"
+      url "https://github.com/SuperGness/olem/releases/download/v0.1.8/olem-v0.1.8-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "7e5a18a106b5e936a99f553309a643327661799a47167ec6ac6c63f95b20eda6"
     else
-      url "https://github.com/SuperGness/olem/releases/download/v0.1.7/olem-v0.1.7-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "515e8710425248d9f30cfcbe23237bbd79c7ba61fcb1a7400a92ee21c03ca7c9"
+      url "https://github.com/SuperGness/olem/releases/download/v0.1.8/olem-v0.1.8-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "0c93d297c0d639ac56481cac6eed61d46321638d327b57445bf258dcc8fc1e4a"
     end
   end
 
