@@ -5,26 +5,26 @@
 class Olem < Formula
   desc "Cross-host AI coding acceleration & deterministic verification engine"
   homepage "https://github.com/SuperGness/olem"
-  version "0.1.17"
+  version "0.1.18"
   license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/SuperGness/olem/releases/download/v0.1.17/olem-v0.1.17-aarch64-apple-darwin.tar.gz"
-      sha256 "1b1068e344b5005248e20334c8c3c20ca3dccd49b8ac77827711bd0a186c616e"
+      url "https://github.com/SuperGness/olem/releases/download/v0.1.18/olem-v0.1.18-aarch64-apple-darwin.tar.gz"
+      sha256 "6eb5a2b5b7d4c65533d16444d6e8b0118063b47e25f6dce09170aa7a980e8b56"
     else
-      url "https://github.com/SuperGness/olem/releases/download/v0.1.17/olem-v0.1.17-x86_64-apple-darwin.tar.gz"
-      sha256 "91b94613d29585f6f6b6e0d23f063ddcb4e5dc142dfe824e0c49959d008c958b"
+      url "https://github.com/SuperGness/olem/releases/download/v0.1.18/olem-v0.1.18-x86_64-apple-darwin.tar.gz"
+      sha256 "dc820e3d795ef61982198b8529ef3509ee880aa87cea25ddc2a23dae81169d3b"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/SuperGness/olem/releases/download/v0.1.17/olem-v0.1.17-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "6a1800b24ffbb4f9f9bbd43ac88c4fb851d42e4bdc263c603e9f16c0a39a8339"
+      url "https://github.com/SuperGness/olem/releases/download/v0.1.18/olem-v0.1.18-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "aa7ede13fea474118eb3d5c3e04ddd4f36589ed6e16c08184065dc83ee00cc7a"
     else
-      url "https://github.com/SuperGness/olem/releases/download/v0.1.17/olem-v0.1.17-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "1e4e85b6247df0ad2a8b32a4e43aab6a89310f47f848ac9e394ec466053b8627"
+      url "https://github.com/SuperGness/olem/releases/download/v0.1.18/olem-v0.1.18-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "7d02ff86319b7f088d545858c8044543da666bf9aad8e9226df0a1c9c719832e"
     end
   end
 
@@ -32,9 +32,13 @@ class Olem < Formula
     bin.install "olem"
   end
 
+  def post_install
+    system bin/"olem", "migrate"
+  end
+
   def caveats
     <<~EOS
-      Activate Olem globally across your installed AI coding hosts (Claude Code, Antigravity, Codex, DSH):
+      Existing Olem integrations migrate automatically. To configure additional hosts:
         olem setup
 
       Verify host integrations and daemon health anytime:
